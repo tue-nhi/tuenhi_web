@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N. Tue Nhi | Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;700;900&display=swap');
+        
+        :root {
+            --snow-white: #f2f0eb;
+            --doeskin: #decbb7;
+            --pumice-stone: #cac5c1;
+            --spa-blue: #97d2d2;
+            --bud-green: #67b864;
+            --ink: #1a1a1a;
+        }
+
+        /* Base Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--snow-white);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .serif { font-family: 'Instrument Serif', serif; }
+        .italic { font-style: italic; }
+
+        /* Typography & Effects */
+        .outline-text {
+            -webkit-text-stroke: 1px var(--ink);
+            color: transparent;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 2rem 5%; z-index: 1000;
+            background: rgba(242, 240, 235, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links { display: flex; }
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--spa-blue); }
+
+        /* SECTION 1: EDITORIAL HEADER */
+        .editorial-header {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            padding: 12rem 5% 5rem;
+            gap: 6rem;
+            align-items: flex-start;
+        }
+
+        .name-block .id-tag {
+            width: 4rem;
+            height: 4rem;
+            border: 2px solid var(--spa-blue);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            color: var(--spa-blue);
+        }
+
+        .name-block h1 {
+            font-size: clamp(4rem, 11vw, 15rem);
+            font-weight: 900;
+            line-height: 0.8;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: 3rem;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            border-top: 1.5px solid var(--spa-blue);
+            padding-top: 1.5rem;
+            display: inline-block;
+        }
+
+        .uni-block .label {
+            font-size: 14px; font-weight: 700; letter-spacing: 4px;
+            color: var(--spa-blue); text-transform: uppercase; margin-bottom: 2rem; display: block;
+        }
+
+        .uni-title {
+            font-size: clamp(3rem, 7vw, 9rem);
+            line-height: 0.85; margin-bottom: 2.5rem;
+        }
+
+        .uni-stats {
+            display: flex; gap: 5rem;
+            border-top: 1px solid var(--pumice-stone); padding-top: 2.5rem;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--spa-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-style: italic;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .stat-value.gpa {
+            font-size: 1.5rem;
+            color: var(--bud-green);
+        }
+
+        /* SECTION 2: SKILLS & TIMELINE */
+        .academic-section {
+            padding: 8rem 5%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 4rem;
+        }
+
+        .skills-card {
+            grid-column: span 5;
+            background-color: var(--doeskin);
+            padding: 4rem;
+            border-radius: 4rem 0 4rem 0;
+            min-height: 500px;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+
+        .skills-card .tech-label {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            opacity: 0.6;
+        }
+
+        .skills-list { list-style: none; font-size: clamp(2rem, 2vw, 4rem); line-height: 1.4; }
+
+        .timeline-container { grid-column: span 7; }
+        
+        .timeline-label {
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            display: block;
+            color: var(--spa-blue);
+        }
+
+        .timeline-item {
+            position: relative; padding-left: 2.5rem; padding-bottom: 3rem;
+            border-left: 1px solid var(--spa-blue);
+        }
+
+        .timeline-item::before {
+            content: ''; position: absolute; left: -5px; top: 0;
+            width: 11px; height: 11px; background: var(--bud-green); border-radius: 50%;
+        }
+
+        .timeline-date {
+            font-size: 10px;
+            font-weight: 900;
+            color: var(--bud-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h4 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: #737373;
+            font-size: 0.875rem;
+        }
+
+        /* SECTION 3: PROJECTS */
+        .projects-section {
+            padding: 8rem 5%;
+            border-top: 2px solid var(--spa-blue);
+        }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 200px;
+            gap: 2rem;
+        }
+
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid var(--pumice-stone);
+            padding: 2.5rem;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 3rem;
+        }
+
+        .bento-card:hover { border-color: var(--spa-blue); transform: scale(1.02); }
+
+        .item-lg { grid-column: span 8; grid-row: span 3; }
+        .item-sm { grid-column: span 4; grid-row: span 2; }
+        .item-tall { grid-column: span 4; grid-row: span 3; background: var(--ink); color: #fff; }
+        .item-wide { grid-column: span 8; grid-row: span 2; }
+
+        .item-sm p.github-label { font-size: 9px; font-weight: 900; opacity: 0.6; }
+        .item-sm .arrow { font-size: 20px; }
+
+        .btn-green {
+            background-color: var(--bud-green);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            width: fit-content;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-green:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        .project-visual-mock {
+            height: 10rem;
+            background-color: var(--snow-white);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            font-size: 9px;
+            color: #a3a3a3;
+            letter-spacing: 0.5em;
+            margin-top: 1rem;
+            border: 1px dashed var(--pumice-stone);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--ink);
+            color: var(--snow-white);
+            padding: 8rem 5% 4rem;
+        }
+
+        .footer-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+            margin-bottom: 2rem;
+            color: var(--spa-blue);
+        }
+
+        .footer-title {
+            font-size: 7.5vw;
+            line-height: 1;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .footer-email {
+            font-size: 2.25rem;
+            text-decoration: underline;
+            text-decoration-thickness: 8px;
+            text-underline-offset: 8px;
+            text-decoration-color: var(--bud-green);
+            color: var(--snow-white);
+            transition: color 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .footer-email { font-size: 4.5rem; }
+        }
+
+        .footer-email:hover { color: var(--spa-blue); }
+
+        .footer-bottom {
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #262626;
+            display: flex;
+            justify-content: space-between;
+            font-size: 7.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.4;
+        }
+
+        .footer-bottom .socials { display: flex; gap: 3rem; }
+        .footer-bottom a { color: var(--snow-white); text-decoration: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .editorial-header, .academic-section, .bento-grid { grid-template-columns: 1fr; }
+            .item-lg, .item-sm, .item-tall, .item-wide { grid-column: span 1; grid-row: auto; }
+            .skills-card { grid-column: span 1; min-height: auto; border-radius: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">NHI | DS</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#university">Academic</a>
+            <a href="#projects">Project</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="editorial-header" id="about">
+        <div class="name-block" data-aos="fade-right">
+            <h1>NGUYEN <br/> <span class="outline-text">TUE NHI</span></h1>
+            <p class="serif italic subtitle">Data Science & Engineering @ HKU</p>
+        </div>
+
+        <div class="uni-block" data-aos="fade-left">
+            <span class="label">Academic Standing</span>
+            <h2 class="serif uni-title italic">The University <br/> of Hong Kong.</h2>
+            <p style="color: #737373; max-width: 28rem; margin-bottom: 2rem;">
+                Crafting meaning from numbers, patterns and plots.
+            </p>
+        
+        <div class="uni-stats">
+    <div class="stat-item">
+        <p class="stat-label">Year</p>
+        <p class="stat-value">Sophomore</p>
+    </div>
+    <div class="stat-item">
+        <p class="stat-label">GPA</p>
+        <p class="stat-value gpa">3.2 / 4.3</p>
+    </div>
+    <div class="stat-item">
+        <p class="stat-label">Honor</p>
+        <p class="stat-value" style="font-size: 0.9rem; line-height: 1.2; max-width: 150px;">
+            Scholarship for Outstanding Academic Talents
+        </p>
+    </div>
+</div>
+    </header>
+
+    <section class="academic-section" id="university">
+        <div class="skills-card" data-aos="fade-up">
+            <span class="tech-label">Technical Stack</span>
+            <ul class="skills-list serif italic">
+                <li>— Python</li>
+                <li>— R Language</li>
+                <li>— C++ Systems</li>
+                <li>— Front-end stack</li>
+            </ul>
+        </div>
+
+        <div class="timeline-container" data-aos="fade-left">
+            <span class="timeline-label">Extracurricular Timeline</span>
+            
+            <div class="timeline-item">
+                <p class="timeline-date">2025 — PRESENT</p>
+                <h4 class="serif italic">Data Science Association Exco</h4>
+                <p>Co-organized AI and data science workshops and events.</p>
+                <p>Supported event promotion with industry partners including Jane Street and Cathay Pacific.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <p class="timeline-date">2023 — 2024</p>
+                <h4 class="serif italic">Karuna, Intern at Business Development Department</h4>
+                <p>Analyzed business challenges with founder and proposed actionable solutions.</p>
+                <p>Developed product prototype ideas and Vietnam market overview.</p>
+            </div>
+
+            <div class="timeline-item">
+                <p class="timeline-date">2021 — 2022</p>
+                <h4 class="serif italic">Empower Women Asia Project, Head of Finance</h4>
+                <p>Led a 12-member team and provided extensive guidance and training for members.
+                <p>Collaborated with the Marketing and Events teams to develop a tailored sponsor proposal, successfully called for 2,300 USD sponsorship in cash and 8,200 USD worth of merchandise.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+        <div class="projects-header">
+            <h2 class="serif italic" style="font-size: 3.75rem;">Personal Projects</h2>
+        </div>
+
+        <div class="bento-grid">
+            <div class="bento-card item-lg" data-aos="fade-up">
+                <div>
+                    <span style="font-size: 9px; font-weight: 900; color: var(--bud-green); text-transform: uppercase; letter-spacing: 0.1em;">Natural Language Processing</span>
+                    <h3 class="serif italic" style="font-size: 3rem; margin: 1rem 0; line-height: 1;">Sentiment Analysis of X Data.</h3>
+                    <p style="color: #737373; font-size: 0.875rem; margin-bottom: 1.5rem;">Quantifying psychological volatility within real-time market streams.</p>
+                    <a href="javascript:void(0)" onclick="devAlert()" class="btn-green">View Case Study</a>
+                </div>
+                <div class="project-visual-mock">[VISUAL_DATA_MODEL]</div>
+            </div>
+<a href="https://github.com/tue-nhi" target="_blank" class="bento-card item-sm" data-aos="fade-up" data-aos-delay="100" 
+   style="text-decoration: none; color: var(--ink); background-color: var(--spa-blue); border: none; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+    <p class="github-label" style="margin-bottom: 1rem; color: var(--ink); opacity: 0.8;">GITHUB</p>
+    <h4 class="serif italic" style="font-size: 1.875rem; line-height: 1.2; color: var(--ink);">Open Source <br> Repositories.</h4>
+    <div class="arrow" style="margin-top: 1rem; color: var(--ink);">↗</div>
+</a>
+            <div class="bento-card item-tall" data-aos="fade-up" data-aos-delay="200">
+                <h4 class="serif italic" style="font-size: 2.25rem; margin-bottom: 1.5rem;">Deep Learning Focus.</h4>
+                <p style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--spa-blue); margin-bottom: 2rem;">Neural Network Architecture & Bio-Informatics</p>
+                <div style="width: 100%; height: 1px; background-color: var(--spa-blue);"></div>
+            </div>
+
+            <div class="bento-card item-wide" style="flex-direction: row; align-items: center;" data-aos="fade-up" data-aos-delay="300">
+                <div style="flex: 2;">
+                    <h4 class="serif italic" style="font-size: 2.25rem;">Genomic Sequence Modeling</h4>
+                    <p style="font-size: 0.875rem; color: #737373; margin-top: 0.5rem;">Predictive analytics for biological systems.</p>
+                </div>
+                <div style="flex: 1; display: flex; justify-content: flex-end;">
+                    <div style="width: 4rem; height: 4rem; border-radius: 50%; border: 2px solid var(--bud-green); display: flex; align-items: center; justify-content: center; color: var(--bud-green); font-weight: 700; font-style: italic;">Bio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div data-aos="fade-up">
+            <p class="footer-label">Get in touch</p>
+            <h2 class="serif italic footer-title">Let's Connect.</h2>
+            <a href="mailto:nguyentuenhi@connect.hku.hk" class="serif italic footer-email">
+                nguyentuenhi@connect.hku.hk
+            </a>
+        </div>
+        <div class="footer-bottom">
+            <p style="font-size: 0.9rem; margin: 0;">Nguyen Tue Nhi • 2025</p>
+             <div class="socials" style="font-size: 0.9rem;">
+                <a href="https://github.com/tue-nhi" target="_blank">Github</a>
+                <a href="https://www.linkedin.com/in/nhi-nguyen-tue/" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize the scroll animations
+        AOS.init({ duration: 1200, once: true });
+
+        // Your alert function
+        function devAlert() {
+    Swal.fire({
+        title: 'COOKING IN PROGRESS',
+        text: 'The data is still simmering. I am currently fine-tuning the models and cleaning the datasets for this case study.',
+        imageUrl: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTdwaDVrZzhlczBoYnZueDl3cnBvNXl6MzVvaGRyOGhlMzFlZTdydSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JIX9t2j0ZTN9S/giphy.gif',
+        imageWidth: 400,
+        imageHeight: 225,
+        imageAlt: 'Coding Cat',
+        background: '#f2f0eb', // Matches your --snow-white
+        color: '#1a1a1a',      // Matches your --ink
+        confirmButtonColor: '#67b864', // Matches your --bud-green
+        confirmButtonText: 'I’ll wait for the results',
+        customClass: {
+            title: 'serif italic'
+        }
+    });
+}
+    </script>
+</body>
+</body>
+</html>
